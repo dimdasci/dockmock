@@ -70,7 +70,7 @@ uv pip install -e .
 ```bash
 # Direct command (after uv tool install)
 dockmock --invoices 10 --statements 5 --tax-letters 3 --output ./test_docs/
-dockmock --invoices 5 --statements 5 --with-artifacts --output ./realistic_docs/
+dockmock --invoices 5 --statements 5 --with-artifacts --random-names --output ./realistic_docs/
 
 # Development mode
 uv run python main.py --invoices 10 --statements 5 --tax-letters 3 --output ./test_docs/

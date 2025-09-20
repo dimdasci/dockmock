@@ -35,4 +35,4 @@ quality: lint format-check typecheck
 quality-fix: lint-fix format
 
 test:
-	uv run python main.py --invoices 2 --statements 1 --tax-letters 1 --output ./test_output/
+	uv run python main.py --invoices 2 --statements 1 --tax-letters 1 --random-names --output ./test_output/

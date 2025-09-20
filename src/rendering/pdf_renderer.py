@@ -15,16 +15,21 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 
 from ..models.document_models import Invoice, BankStatement, TaxLetter
+from ..utils.fake_data import FakeDataGenerator
 
 
 class PDFRenderer:
-    def __init__(self) -> None:
+    def __init__(self, fake_data: FakeDataGenerator) -> None:
         self.styles = getSampleStyleSheet()
         self.page_width, self.page_height = A4
+        self.fake_data = fake_data
 
     def render_invoice(self, invoice: Invoice, filename: Path) -> None:
         doc = SimpleDocTemplate(str(filename), pagesize=A4, topMargin=2 * cm)
         story: List[Flowable] = []
+
+        # Get localized labels
+        labels = self.fake_data.get_field_labels("invoice")
 
         # Header
         header_style = ParagraphStyle(
@@ -34,15 +39,21 @@ class PDFRenderer:
             textColor=colors.darkblue,
             spaceAfter=0.5 * cm,
         )
-        story.append(Paragraph("INVOICE", header_style))
+        story.append(Paragraph(labels.get("title", "INVOICE"), header_style))
         story.append(Spacer(1, 0.5 * cm))
 
         # Invoice details table
         invoice_data = [
-            ["Invoice Number:", invoice.invoice_number],
-            ["Invoice Date:", invoice.invoice_date.strftime("%d/%m/%Y")],
-            ["Due Date:", invoice.due_date.strftime("%d/%m/%Y")],
-            ["Payment Terms:", invoice.payment_terms],
+            [labels.get("invoice_number", "Invoice Number:"), invoice.invoice_number],
+            [
+                labels.get("invoice_date", "Invoice Date:"),
+                invoice.invoice_date.strftime("%d/%m/%Y"),
+            ],
+            [
+                labels.get("due_date", "Due Date:"),
+                invoice.due_date.strftime("%d/%m/%Y"),
+            ],
+            [labels.get("payment_terms", "Payment Terms:"), invoice.payment_terms],
         ]
 
         invoice_table = Table(invoice_data, colWidths=[4 * cm, 6 * cm])
@@ -62,7 +73,7 @@ class PDFRenderer:
 
         # Company details
         supplier_data = [
-            ["FROM:", "TO:"],
+            [labels.get("from", "FROM:"), labels.get("to", "TO:")],
             [
                 f"{invoice.supplier.name}\n{invoice.supplier.address.street}\n{invoice.supplier.address.city}, {invoice.supplier.address.postal_code}\n{invoice.supplier.address.country}\nVAT: {invoice.supplier.vat_number}",
                 f"{invoice.customer.name}\n{invoice.customer.address.street}\n{invoice.customer.address.city}, {invoice.customer.address.postal_code}\n{invoice.customer.address.country}\nVAT: {invoice.customer.vat_number}",
@@ -85,7 +96,15 @@ class PDFRenderer:
         story.append(Spacer(1, 1 * cm))
 
         # Items table
-        items_data = [["Description", "Quantity", "Unit Price", "VAT Rate", "Total"]]
+        items_data = [
+            [
+                labels.get("description", "Description"),
+                labels.get("quantity", "Quantity"),
+                labels.get("unit_price", "Unit Price"),
+                labels.get("vat_rate", "VAT Rate"),
+                labels.get("total", "Total"),
+            ]
+        ]
         for item in invoice.items:
             items_data.append(
                 [
@@ -100,9 +119,27 @@ class PDFRenderer:
         # Totals
         items_data.extend(
             [
-                ["", "", "", "Subtotal:", f"€{invoice.subtotal:.2f}"],
-                ["", "", "", "VAT Total:", f"€{invoice.vat_total:.2f}"],
-                ["", "", "", "TOTAL:", f"€{invoice.total_amount:.2f}"],
+                [
+                    "",
+                    "",
+                    "",
+                    labels.get("subtotal", "Subtotal:"),
+                    f"€{invoice.subtotal:.2f}",
+                ],
+                [
+                    "",
+                    "",
+                    "",
+                    labels.get("vat_total", "VAT Total:"),
+                    f"€{invoice.vat_total:.2f}",
+                ],
+                [
+                    "",
+                    "",
+                    "",
+                    labels.get("grand_total", "TOTAL:"),
+                    f"€{invoice.total_amount:.2f}",
+                ],
             ]
         )
 
@@ -141,6 +178,9 @@ class PDFRenderer:
         doc = SimpleDocTemplate(str(filename), pagesize=A4, topMargin=2 * cm)
         story: List[Flowable] = []
 
+        # Get localized labels
+        labels = self.fake_data.get_field_labels("statement")
+
         # Header
         header_style = ParagraphStyle(
             "Header",
@@ -150,20 +190,34 @@ class PDFRenderer:
             alignment=TA_CENTER,
             spaceAfter=0.5 * cm,
         )
-        story.append(Paragraph(f"{statement.bank_name} - BANK STATEMENT", header_style))
+        story.append(
+            Paragraph(
+                f"{statement.bank_name} - {labels.get('title', 'BANK STATEMENT')}",
+                header_style,
+            )
+        )
         story.append(Spacer(1, 0.5 * cm))
 
         # Account details
         account_data = [
-            ["Account Holder:", statement.account_holder.name],
-            ["Account Number:", statement.account_number],
-            ["IBAN:", statement.iban],
             [
-                "Statement Period:",
+                labels.get("account_holder", "Account Holder:"),
+                statement.account_holder.name,
+            ],
+            [labels.get("account_number", "Account Number:"), statement.account_number],
+            [labels.get("iban", "IBAN:"), statement.iban],
+            [
+                labels.get("statement_period", "Statement Period:"),
                 f"{statement.period_start.strftime('%d/%m/%Y')} - {statement.period_end.strftime('%d/%m/%Y')}",
             ],
-            ["Opening Balance:", f"€{statement.opening_balance:.2f}"],
-            ["Closing Balance:", f"€{statement.closing_balance:.2f}"],
+            [
+                labels.get("opening_balance", "Opening Balance:"),
+                f"€{statement.opening_balance:.2f}",
+            ],
+            [
+                labels.get("closing_balance", "Closing Balance:"),
+                f"€{statement.closing_balance:.2f}",
+            ],
         ]
 
         account_table = Table(account_data, colWidths=[4 * cm, 10 * cm])
@@ -181,7 +235,14 @@ class PDFRenderer:
         story.append(Spacer(1, 1 * cm))
 
         # Transactions table
-        trans_data = [["Date", "Description", "Amount", "Balance"]]
+        trans_data = [
+            [
+                labels.get("date", "Date"),
+                labels.get("description", "Description"),
+                labels.get("amount", "Amount"),
+                labels.get("balance", "Balance"),
+            ]
+        ]
         for trans in statement.transactions:
             trans_data.append(
                 [
@@ -212,6 +273,9 @@ class PDFRenderer:
         doc = SimpleDocTemplate(str(filename), pagesize=A4, topMargin=2 * cm)
         story: List[Flowable] = []
 
+        # Get localized labels
+        labels = self.fake_data.get_field_labels("tax_letter")
+
         # Official header
         header_style = ParagraphStyle(
             "Header",
@@ -230,15 +294,22 @@ class PDFRenderer:
 
         # Letter details
         details_data = [
-            ["Reference:", letter.reference_number],
-            ["Date:", letter.letter_date.strftime("%d/%m/%Y")],
-            ["Subject:", letter.subject],
+            [labels.get("reference", "Reference:"), letter.reference_number],
+            [labels.get("date", "Date:"), letter.letter_date.strftime("%d/%m/%Y")],
+            [labels.get("subject", "Subject:"), letter.subject],
         ]
 
         if letter.due_date:
-            details_data.append(["Due Date:", letter.due_date.strftime("%d/%m/%Y")])
+            details_data.append(
+                [
+                    labels.get("due_date", "Due Date:"),
+                    letter.due_date.strftime("%d/%m/%Y"),
+                ]
+            )
         if letter.amount_due:
-            details_data.append(["Amount Due:", f"€{letter.amount_due:.2f}"])
+            details_data.append(
+                [labels.get("amount_due", "Amount Due:"), f"€{letter.amount_due:.2f}"]
+            )
 
         details_table = Table(details_data, colWidths=[3 * cm, 10 * cm])
         details_table.setStyle(
@@ -258,7 +329,11 @@ class PDFRenderer:
             "Taxpayer", parent=self.styles["Normal"], fontSize=10, leftIndent=1 * cm
         )
 
-        story.append(Paragraph(f"To: {letter.taxpayer.name}", taxpayer_style))
+        story.append(
+            Paragraph(
+                f"{labels.get('to', 'To:')} {letter.taxpayer.name}", taxpayer_style
+            )
+        )
         story.append(Paragraph(f"{letter.taxpayer.address.street}", taxpayer_style))
         story.append(
             Paragraph(
@@ -278,13 +353,22 @@ class PDFRenderer:
             alignment=TA_LEFT,
         )
 
-        story.append(Paragraph("Dear Sir/Madam,", content_style))
+        story.append(
+            Paragraph(labels.get("dear_sir_madam", "Dear Sir/Madam,"), content_style)
+        )
         story.append(Paragraph(letter.content, content_style))
         story.append(Spacer(1, 1 * cm))
 
         # Signature
-        story.append(Paragraph("Yours sincerely,", content_style))
+        story.append(
+            Paragraph(labels.get("yours_sincerely", "Yours sincerely,"), content_style)
+        )
         story.append(Spacer(1, 0.5 * cm))
-        story.append(Paragraph("Tax Authority Officer", content_style))
+        story.append(
+            Paragraph(
+                labels.get("tax_authority_officer", "Tax Authority Officer"),
+                content_style,
+            )
+        )
 
         doc.build(story)

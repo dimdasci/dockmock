@@ -1,0 +1,245 @@
+{
+  "invoice_services": [
+    "Consulting Services",
+    "Software Development",
+    "Web Design",
+    "Digital Marketing",
+    "IT Support",
+    "Cloud Infrastructure",
+    "Database Management",
+    "Network Security",
+    "Mobile App Development",
+    "E-commerce Platform",
+    "Content Management System",
+    "API Development",
+    "UI/UX Design",
+    "Quality Assurance Testing",
+    "Project Management",
+    "Business Analysis",
+    "Technical Documentation",
+    "Training Services",
+    "Legal Advisory",
+    "Financial Consulting",
+    "Marketing Strategy",
+    "Brand Development",
+    "SEO Optimization",
+    "Social Media Management",
+    "Video Production",
+    "Graphic Design",
+    "Copywriting Services",
+    "Translation Services",
+    "Data Analytics",
+    "Business Intelligence",
+    "Equipment Rental",
+    "Maintenance Services",
+    "Installation Services",
+    "Repair Services",
+    "Cleaning Services",
+    "Catering Services",
+    "Event Planning",
+    "Photography Services",
+    "Logistics Services",
+    "Warehousing",
+    "Shipping & Delivery",
+    "Customer Support",
+    "Office Supplies",
+    "Hardware Components",
+    "Software Licenses"
+  ],
+  "transaction_types": [
+    "Direct Debit Payment",
+    "Standing Order",
+    "Bank Transfer",
+    "Card Payment",
+    "Cash Withdrawal",
+    "Salary Payment",
+    "Dividend Payment",
+    "Interest Credit",
+    "Loan Repayment",
+    "Insurance Premium",
+    "Utility Bill Payment",
+    "Rent Payment",
+    "Mortgage Payment",
+    "Tax Payment",
+    "Pension Contribution",
+    "Investment Purchase",
+    "Investment Sale",
+    "Foreign Exchange",
+    "ATM Withdrawal",
+    "Online Purchase",
+    "Subscription Fee",
+    "Membership Fee",
+    "Professional Services",
+    "Medical Expenses",
+    "Travel Expenses",
+    "Fuel Purchase",
+    "Grocery Shopping",
+    "Restaurant Payment",
+    "Entertainment Expenses",
+    "Office Supplies",
+    "Equipment Purchase",
+    "Software License",
+    "Training Course Fee",
+    "Conference Registration",
+    "Hotel Accommodation",
+    "Car Rental",
+    "Flight Booking",
+    "Insurance Claim",
+    "Refund Received",
+    "Chargeback",
+    "Bank Fees",
+    "Overdraft Interest",
+    "Investment Income",
+    "Rental Income",
+    "Freelance Payment",
+    "Commission Payment",
+    "Bonus Payment",
+    "Expense Reimbursement",
+    "Government Grant",
+    "VAT Refund",
+    "Customs Duty"
+  ],
+  "tax_subjects": [
+    "VAT Return Filing Requirement",
+    "Corporate Tax Assessment Notice",
+    "Business Registration Update Required",
+    "Tax Audit Notification",
+    "Payment Reminder - Outstanding Tax Liability",
+    "Annual Tax Return Submission Deadline",
+    "Request for Additional Documentation",
+    "PAYE Settlement Agreement",
+    "Self-Assessment Tax Return",
+    "Corporation Tax Return",
+    "Capital Gains Tax Notice",
+    "National Insurance Contribution Review",
+    "IR35 Status Determination",
+    "Making Tax Digital Compliance",
+    "Construction Industry Scheme Notice",
+    "VAT Registration Threshold Review"
+  ],
+  "tax_content": {
+    "VAT Return Filing Requirement": [
+      "We are writing to remind you that your VAT return for the period ending {date} is due for submission. Please ensure all transactions are accurately recorded and submit your return by the statutory deadline.",
+      "This notice serves as a reminder that your quarterly VAT return must be submitted within one month of the period end. Failure to submit on time may result in penalties and interest charges.",
+      "Please be advised that your VAT return is overdue. We strongly recommend immediate submission to avoid escalating penalties. If you require assistance, please contact our helpline."
+    ],
+    "Corporate Tax Assessment Notice": [
+      "We have completed our assessment of your corporation tax liability for the accounting period ending {date}. Please review the enclosed calculation and contact us if you have any queries.",
+      "Following our review of your submitted accounts, we have determined additional corporation tax is due. Please arrange payment within 30 days of this notice.",
+      "This assessment relates to your corporation tax return for the period {date}. The calculation shows the tax due after considering all allowances and reliefs claimed."
+    ],
+    "Business Registration Update Required": [
+      "Our records indicate that your business information may be outdated. Please confirm your current trading details, including any changes to your business activities or registered address.",
+      "You are required to notify us of any material changes to your business within 30 days. Please update your registration details to ensure compliance with tax obligations.",
+      "We need to verify your current business status. Please provide updated information regarding your trading activities, turnover, and any structural changes to your business."
+    ],
+    "Tax Audit Notification": [
+      "We are conducting a compliance review of your tax affairs for the periods {date} to {date}. Please prepare the requested documentation and arrange a convenient appointment with our compliance officer.",
+      "Your business has been selected for a routine tax audit. This is a standard procedure and does not imply any wrongdoing. Please cooperate fully with our enquiry team.",
+      "We will be examining your tax returns and supporting records as part of our compliance programme. Please ensure all relevant documentation is available for inspection."
+    ],
+    "Payment Reminder - Outstanding Tax Liability": [
+      "Our records show you have an outstanding tax liability of £{amount}. Please arrange immediate payment to avoid further interest charges and potential enforcement action.",
+      "This is a final reminder regarding your unpaid tax bill. If payment is not received within 7 days, we may commence recovery proceedings including the use of debt collection agencies.",
+      "You have an overdue tax payment which is now subject to daily interest charges. Please contact us immediately to discuss payment arrangements if you are experiencing financial difficulties."
+    ],
+    "Annual Tax Return Submission Deadline": [
+      "This is a reminder that your annual tax return must be submitted by {date}. Online submission is recommended for faster processing and to avoid postal delays.",
+      "The deadline for submitting your tax return is approaching. Late submission will result in automatic penalties, even if no tax is due.",
+      "Please ensure your tax return is completed and submitted before the statutory deadline. If you need additional time, you may be able to apply for an extension in exceptional circumstances."
+    ],
+    "Request for Additional Documentation": [
+      "We require additional information to complete our assessment of your tax position. Please provide the documentation listed in the enclosed schedule within 30 days.",
+      "Further evidence is needed to support the claims made in your tax return. Please submit the requested documents to avoid delays in processing your submission.",
+      "Our review has identified areas requiring clarification. Please provide detailed supporting documentation for the items highlighted in the attached schedule."
+    ],
+    "PAYE Settlement Agreement": [
+      "We are writing regarding your PAYE Settlement Agreement for the tax year {date}. Please review the terms and confirm your acceptance by the specified deadline.",
+      "Your application for a PAYE Settlement Agreement has been processed. Please ensure all relevant benefits and expenses are included in your calculations.",
+      "This notice confirms the arrangements for your PAYE Settlement Agreement. Please note the payment due date and ensure timely settlement of the agreed amount."
+    ],
+    "Self-Assessment Tax Return": [
+      "Your Self-Assessment tax return for the year ending {date} is due for submission. Please complete and file your return by the statutory deadline to avoid penalties.",
+      "This reminder concerns your annual Self-Assessment tax return. Online filing is available 24/7 and provides immediate confirmation of successful submission.",
+      "You are required to submit a Self-Assessment tax return for the tax year {date}. If your circumstances have changed, please ensure all income sources are declared."
+    ],
+    "Corporation Tax Return": [
+      "Your Corporation Tax return for the accounting period ending {date} must be submitted within 12 months of your period end. Please ensure all required schedules are completed.",
+      "This notice reminds you of your obligation to file a Corporation Tax return. Late filing will result in penalties regardless of whether tax is due.",
+      "We have not received your Corporation Tax return for the period ending {date}. Please submit immediately to avoid escalating penalty charges."
+    ],
+    "Capital Gains Tax Notice": [
+      "We have identified potential capital gains that may be subject to tax. Please review your disposals for the tax year and declare any chargeable gains.",
+      "This notice relates to your Capital Gains Tax liability for disposals made during the tax year {date}. Please ensure all transactions are properly reported.",
+      "You may have a Capital Gains Tax liability following recent asset disposals. Please calculate any tax due and include this in your Self-Assessment return."
+    ],
+    "National Insurance Contribution Review": [
+      "We are reviewing your National Insurance contribution record. Please verify the information we hold and report any discrepancies immediately.",
+      "Your National Insurance contributions for the year {date} are being examined. Please ensure all employment and self-employment income has been properly reported.",
+      "This review concerns your National Insurance liability. If you disagree with our assessment, please provide supporting evidence within 30 days."
+    ],
+    "IR35 Status Determination": [
+      "We have reviewed your working arrangements and determined that IR35 legislation applies to your engagement. Please ensure appropriate tax and National Insurance contributions are made.",
+      "Following our assessment of your employment status, we have concluded that you fall within the IR35 rules. This affects how your income should be taxed.",
+      "Your engagement has been reviewed under the off-payroll working rules (IR35). Please adjust your tax and National Insurance arrangements accordingly."
+    ],
+    "Making Tax Digital Compliance": [
+      "You are required to comply with Making Tax Digital requirements. Please ensure your record-keeping systems are compatible and submit returns using approved software.",
+      "This notice concerns your obligations under Making Tax Digital for VAT. You must maintain digital records and submit returns through compatible software.",
+      "We have identified that you need to join the Making Tax Digital service. Please register and begin using digital record-keeping before the mandatory start date."
+    ],
+    "Construction Industry Scheme Notice": [
+      "This notice relates to your obligations under the Construction Industry Scheme. Please ensure all subcontractor payments are processed through the CIS system.",
+      "You are required to operate Construction Industry Scheme deductions from payments to subcontractors. Please verify all contractors' registration status before making payments.",
+      "Your CIS returns show discrepancies that require investigation. Please provide detailed records of all subcontractor payments for the period in question."
+    ],
+    "VAT Registration Threshold Review": [
+      "Our records indicate your turnover may have exceeded the VAT registration threshold. Please confirm your current trading position and register for VAT if required.",
+      "You may be liable to register for VAT based on your recent turnover figures. Please review the registration requirements and apply within the statutory timeframe.",
+      "This notice concerns the VAT registration threshold. If your taxable supplies exceed the threshold, you must register for VAT within 30 days."
+    ]
+  },
+  "field_labels": {
+    "invoice": {
+      "title": "INVOICE",
+      "invoice_number": "Invoice Number:",
+      "invoice_date": "Invoice Date:",
+      "due_date": "Due Date:",
+      "payment_terms": "Payment Terms:",
+      "from": "FROM:",
+      "to": "TO:",
+      "description": "Description",
+      "quantity": "Quantity",
+      "unit_price": "Unit Price",
+      "vat_rate": "VAT Rate",
+      "total": "Total",
+      "subtotal": "Subtotal:",
+      "vat_total": "VAT Total:",
+      "grand_total": "TOTAL:"
+    },
+    "statement": {
+      "title": "BANK STATEMENT",
+      "account_holder": "Account Holder:",
+      "account_number": "Account Number:",
+      "iban": "IBAN:",
+      "statement_period": "Statement Period:",
+      "opening_balance": "Opening Balance:",
+      "closing_balance": "Closing Balance:",
+      "date": "Date",
+      "description": "Description",
+      "amount": "Amount",
+      "balance": "Balance"
+    },
+    "tax_letter": {
+      "reference": "Reference:",
+      "date": "Date:",
+      "subject": "Subject:",
+      "due_date": "Due Date:",
+      "amount_due": "Amount Due:",
+      "dear_sir_madam": "Dear Sir/Madam,",
+      "yours_sincerely": "Yours sincerely,",
+      "tax_authority_officer": "Tax Authority Officer",
+      "to": "To:"
+    }
+  }
+}

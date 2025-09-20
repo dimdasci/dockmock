@@ -24,6 +24,7 @@ DocKMock creates professional-looking PDF documents that simulate real European 
 - **Professional Layouts** - Multi-page support, tables, headers, and structured formatting
 - **Content Diversity** - 40+ invoice service types, 50+ transaction types, coherent tax letter templates
 - **Smart Content Matching** - Tax letter subjects automatically paired with relevant content
+- **Realistic Filenames** - Diverse naming patterns that simulate real incoming business documents
 
 ### Scanning Artifacts
 - **Document Rotation** - Random 1-3 degree tilts
@@ -73,8 +74,8 @@ dockmock --invoices 20 --output ./invoices/
 # Generate with scanning artifacts
 dockmock --invoices 5 --statements 5 --with-artifacts --output ./realistic_docs/
 
-# Generate German documents
-dockmock --invoices 10 --language de --output ./german_docs/
+# Generate German documents with random filenames
+dockmock --invoices 10 --language de --random-names --output ./german_docs/
 ```
 
 ### Command Line Options
@@ -84,6 +85,7 @@ dockmock --invoices 10 --language de --output ./german_docs/
 - `--output PATH` - Output directory (default: `./generated_docs/`)
 - `--with-artifacts` - Enable scanning artifacts (rotation, noise, blur)
 - `--language TEXT` - Document language: `en`, `de`, `fr` (default: `en`)
+- `--random-names` - Generate realistic random filenames that simulate real incoming business documents
 - `--help` - Show help message
 
 ### Development Usage
@@ -145,11 +147,20 @@ dockmock --invoices 3 --statements 2 --tax-letters 1 --output ./samples/
 
 ### Bulk Generation for Testing
 ```bash
-# Generate large test dataset
-dockmock --invoices 100 --statements 50 --tax-letters 25 --output ./test_dataset/
+# Generate large test dataset with random names
+dockmock --invoices 100 --statements 50 --tax-letters 25 --random-names --output ./test_dataset/
 
-# Generate with artifacts for OCR testing
+# Generate with artifacts for OCR testing (sequential names)
 dockmock --invoices 50 --with-artifacts --output ./ocr_test/
+
+# Accumulate documents over multiple runs (realistic names prevent conflicts)
+dockmock --invoices 20 --random-names --output ./accumulate/
+dockmock --statements 15 --random-names --output ./accumulate/
+
+# Example realistic filenames generated:
+# Invoices: Invoice_738492.pdf, Bill_Acme_203.pdf, received_4829.pdf, 20230415_67.pdf
+# Statements: Statement_294837.pdf, Monthly_Smith_032024.pdf, banking_a1b2c3d4.pdf
+# Tax Letters: Tax_Notice_584739.pdf, VAT_Wilson_122023.pdf, notice847592.pdf
 ```
 
 ### Multi-language Dataset

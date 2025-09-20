@@ -14,7 +14,7 @@ class InvoiceGenerator:
     ) -> None:
         self.fake_data = fake_data
         self.with_artifacts = with_artifacts
-        self.pdf_renderer = PDFRenderer()
+        self.pdf_renderer = PDFRenderer(fake_data)
         self.artifacts: Optional[ScanningArtifacts] = None
         if with_artifacts:
             self.artifacts = ScanningArtifacts()

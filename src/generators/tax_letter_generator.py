@@ -16,7 +16,7 @@ class TaxLetterGenerator:
     ) -> None:
         self.fake_data = fake_data
         self.with_artifacts = with_artifacts
-        self.pdf_renderer = PDFRenderer()
+        self.pdf_renderer = PDFRenderer(fake_data)
         self.artifacts: Optional[ScanningArtifacts] = None
         if with_artifacts:
             self.artifacts = ScanningArtifacts()
@@ -48,16 +48,7 @@ class TaxLetterGenerator:
 
     def _generate_subject(self) -> str:
         """Generate a realistic tax letter subject."""
-        subjects = [
-            "VAT Return Filing Requirement",
-            "Corporate Tax Assessment Notice",
-            "Business Registration Update Required",
-            "Tax Audit Notification",
-            "Payment Reminder - Outstanding Tax Liability",
-            "Annual Tax Return Submission Deadline",
-            "Request for Additional Documentation",
-        ]
-        return random.choice(subjects)
+        return self.fake_data.generate_tax_subject()
 
     def generate(self, filename: Path) -> TaxLetter:
         """Generate a realistic tax letter and save it as PDF."""
